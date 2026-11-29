@@ -1,6 +1,6 @@
 cask "brow" do
-  version "0.5.0"
-  sha256 "35c469a99c9d61f5d6ef429c6f501f07b972323fabab873f73b6eb5855772f43"
+  version "0.5.1"
+  sha256 "d8ac3e75b193e5be7f6e7550a5cd13cd327a9ead86ca76588516f2d761279968"
 
   url "https://github.com/efim0v/brow/releases/download/#{version}/Brow.zip"
   name "Brow"
