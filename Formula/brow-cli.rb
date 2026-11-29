@@ -1,8 +1,8 @@
 class BrowCli < Formula
   desc "Command-line tool for Brow's git-worktree workspaces across repositories"
   homepage "https://efimov.page/brow/"
-  url "https://github.com/efim0v/brow/releases/download/0.5.0/brow-cli.zip"
-  sha256 "0165abb5acb157c47b28c49c5a67086a2c6f4d76e001a0b34c4cb36bb7193ee0"
+  url "https://github.com/efim0v/brow/releases/download/0.5.1/brow-cli.zip"
+  sha256 "21ee1c0b45bc0bdf0a635ff06d4c9d2459184b55c167920706329e8893090341"
   license "GPL-3.0-only"
 
   livecheck do
