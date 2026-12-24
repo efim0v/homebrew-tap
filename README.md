@@ -6,8 +6,8 @@
 
 | Package | Install | What it is |
 |---|---|---|
-| [`brow`](Casks/brow.rb) (cask) | `brew install --cask efim0v/tap/brow` | [Brow](https://github.com/efim0v/brow) shows, in the MacBook notch, the usage and rate limits of every Claude Code account you have: the 5-hour limit, the weekly limit and when each resets. Its Workspaces, in the same panel, gives each feature of a multi-repo project its own folder of git worktrees, so parallel Claude Code sessions don't trip over each other's branches. |
-| [`brow-cli`](Formula/brow-cli.rb) (formula) | `brew install efim0v/tap/brow-cli` | `brow`, the command-line tool for Workspaces: `scan`, `workspaces`, `sessions`, `create`, `graph` and `doctor`. It also answers to `grove`, its name in Grove. |
+| [`brow`](Casks/brow.rb) (cask) | `brew install --cask efim0v/tap/brow` | [Brow](https://github.com/efim0v/brow) keeps your Claude Code sessions together in the MacBook notch. Claude's questions wait in one place, sessions on all your accounts can talk to each other, and one click moves a session to another account. It shows the limits of every account and when each resets. Its Workspaces gives each feature of a multi-repo project its own folder of git worktrees, so parallel sessions don't trip over each other's branches. |
+| [`brow-cli`](Formula/brow-cli.rb) (formula) | `brew install efim0v/tap/brow-cli` | `brow`, the command-line tool: workspaces (`scan`, `workspaces`, `create`, `graph`), sessions (`sessions`, `move`, `queue`), questions and messages (`questions`, `bus`), and `doctor`. It also answers to `grove`, its name in Grove. |
 | [`grove`](Casks/grove.rb) (cask, deprecated) | | Grove has moved into Brow, as Workspaces: see [Coming from Grove](#coming-from-grove). The cask stays for Grove 0.2.2 and points to Brow. |
 
 Both need macOS 26 (Tahoe) or later on Apple silicon. Each installs the prebuilt build attached to Brow's GitHub release, checked against the SHA-256 from that release's `SHA256SUMS.txt`.
@@ -55,7 +55,7 @@ brew upgrade brow-cli
 
 `brew update` fetches the latest casks and formula from this tap. `brew upgrade` also runs it by itself, by default at most once a day ([`HOMEBREW_AUTO_UPDATE_SECS`](https://docs.brew.sh/Manpage#environment)). A new version lands here after its GitHub release; each cask's and the formula's `livecheck` block follows the latest release.
 
-Each release is signed ad hoc, so its signature differs from the previous one. Homebrew carries an earlier **Open Anyway** over to an upgraded app only when the signature still matches, so expect macOS to block each upgraded app once and allow it again as above. A running app keeps running the old version until you quit it and open it again.
+Each release is signed ad hoc, so its signature differs from the previous one. Homebrew carries an earlier **Open Anyway** over to an upgraded app only when the signature still matches, so expect macOS to block each upgraded app once and allow it again as above. From 0.6 on, `brew upgrade` quits Brow and opens the new version, and macOS blocks it that first time. Coming from an older version, quit Brow yourself before you upgrade, and open it afterwards.
 
 ## Uninstall
 
@@ -64,7 +64,7 @@ brew uninstall --cask brow
 brew uninstall brow-cli
 ```
 
-`brew uninstall --zap --cask brow` also moves Brow's own files in `~/Library` to the Trash: its settings, cached readings, network caches, the pet's state and per-account browser profiles, and Workspaces' config, code statistics and request-pacing file in `~/Library/Application Support/Grove`. It leaves that folder's `bin/`, the status-line wrappers: a captured account's Claude Code `statusLine` runs one of them. Before you remove Brow, turn off **Capture the status line** for every account in its Settings → Accounts, and **Launch at login** in Settings → General if you turned it on. [Brow's README](https://github.com/efim0v/brow#uninstall) has every step, deleting the wrappers included. `--zap` does not touch Claude Code's own folders, `~/.claude` and `~/.claude-accounts`.
+`brew uninstall --zap --cask brow` also moves Brow's own files in `~/Library` to the Trash: its settings, your sessions' questions, answers, messages and account queues, cached readings, network caches, the pet's state and per-account browser profiles, and Workspaces' config, code statistics and request-pacing file in `~/Library/Application Support/Grove`. It leaves that folder's `bin/`, the status-line wrappers: a captured account's Claude Code `statusLine` runs one of them. Before you remove Brow, turn off **Let Claude use Brow** in its Settings → Claude, **Capture the status line** for every account in Settings → Accounts, and **Launch at login** in Settings → General, each if you turned it on. [Brow's README](https://github.com/efim0v/brow#uninstall) has every step, deleting the wrappers included. `--zap` does not touch Claude Code's own folders, `~/.claude` and `~/.claude-accounts`.
 
 [What Brow does on your machine](https://github.com/efim0v/brow#what-brow-does-on-your-machine) lists everything Brow changes.
 
