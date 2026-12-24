@@ -1,10 +1,10 @@
 cask "brow" do
-  version "0.5.1"
-  sha256 "d8ac3e75b193e5be7f6e7550a5cd13cd327a9ead86ca76588516f2d761279968"
+  version "0.6.0"
+  sha256 "0a9bd4c380cb4dc12256145edb560149f9567ab6988f12b103272a1ebaf6c17a"
 
   url "https://github.com/efim0v/brow/releases/download/#{version}/Brow.zip"
   name "Brow"
-  desc "Claude Code usage limits in the notch, and workspaces for parallel sessions"
+  desc "Claude Code questions, limits and messages of every session, in the notch"
   homepage "https://efimov.page/brow/"
 
   livecheck do
@@ -16,6 +16,8 @@ cask "brow" do
   depends_on macos: :tahoe
 
   app "Brow.app"
+
+  uninstall quit: "dev.artemefimov.brow"
 
   # Workspaces keeps its files in Grove's folder, where Grove.app kept them, and Brow its
   # request-pacing ledger. Its bin/ holds the status-line wrappers that captured accounts'
@@ -38,6 +40,9 @@ cask "brow" do
     the first launch. To allow it once, open Brow, then in
     System Settings → Privacy & Security scroll down to Security,
     click Open Anyway and confirm with your login password.
+
+    Before you uninstall, turn off Let Claude use Brow in Brow's
+    Settings → Claude: it takes Brow's plugin out of your accounts.
 
     `brew uninstall --zap` leaves Workspaces' status-line wrappers in
     ~/Library/Application Support/Grove/bin, which captured accounts'
